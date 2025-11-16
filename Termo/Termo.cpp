@@ -5,7 +5,7 @@
 #define WINDOW_WIDTH 1280
 #define WINDOW_HEIGHT 720
 #define FONT_PATH "../Fonts/times.ttf"
-#define WINDOW_TITLE "Clone TERMO - por PSN"
+#define WINDOW_TITLE "Clone TERMO - PSN"
 
 // Creates the window
 Termo::Termo() :
@@ -37,26 +37,34 @@ void Termo::gameLoop(sf::Clock& m_clock)
 		if (event->is<sf::Event::Closed>()) {
 			std::cout << "Closing the game window." << std::endl;
 			_window.close();
+			// TODO: call _game.cleanup()
 		}
 		else if (const auto* mouseButtonPressed = event->getIf<sf::Event::MouseButtonPressed>()) {
 			std::cout << "Mouse button pressed" << std::endl;
 			std::cout << "mouse x: " << mouseButtonPressed->position.x << std::endl;
 			std::cout << "mouse y: " << mouseButtonPressed->position.y << std::endl;
+			std::cout << "button: " << (mouseButtonPressed->button == sf::Mouse::Button::Left ? "Left" : "Right") << std::endl;
+
+			_game.handleMousePressed(sf::Vector2i(mouseButtonPressed->position.x, mouseButtonPressed->position.y), mouseButtonPressed->button == sf::Mouse::Button::Left);
 		}
 		else if (const auto* mouseMoved = event->getIf<sf::Event::MouseMoved>()) {
 			std::cout << "Mouse moved" << std::endl;
 			std::cout << "new mouse x: " << mouseMoved->position.x << std::endl;
 			std::cout << "new mouse y: " << mouseMoved->position.y << std::endl;
+
+			_game.handleMouseMoved(sf::Vector2i(mouseMoved->position.x, mouseMoved->position.y));
 		}
 		else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
 			std::cout << "Key pressed" << std::endl;
 			std::cout << "description: " << sf::Keyboard::getDescription(keyPressed->scancode).toAnsiString() << std::endl;
+
+			_game.handleKeyPressed(keyPressed->code);
 		}
 	}
 
 	_game.update(deltaTime);
 
-	_window.clear(sf::Color::Cyan);
+	_window.clear(sf::Color::Black);
 	_game.draw(_window);
 	_window.display();
 

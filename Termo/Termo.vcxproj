@@ -131,10 +131,12 @@
   <ItemGroup>
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="GameData.cpp" />
-    <ClCompile Include="GameWindow.cpp" />
+    <ClCompile Include="GuessGrid.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="PlayerData.cpp" />
+    <ClCompile Include="PostGameWindow.cpp" />
     <ClCompile Include="Termo.cpp" />
+    <ClCompile Include="TermoWindowOne.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="readme.md" />
@@ -142,9 +144,11 @@
   <ItemGroup>
     <ClInclude Include="Game.hpp" />
     <ClInclude Include="GameData.hpp" />
-    <ClInclude Include="GameWindow.hpp" />
+    <ClInclude Include="GuessGrid.hpp" />
     <ClInclude Include="PlayerData.hpp" />
+    <ClInclude Include="PostGameWindow.hpp" />
     <ClInclude Include="Termo.hpp" />
+    <ClInclude Include="TermoWindowOne.hpp" />
     <ClInclude Include="WindowInterface.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

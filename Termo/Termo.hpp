@@ -12,9 +12,10 @@ public:
 	virtual ~Termo() = default;
 
 	// TODO: Make methods noexcept and add the init method.
-	//void init() noexcept;
+	//void init() noexcept; //--> carregar recursos como:
+	// Fontes, Dados do jogo (palavras do termo), Dados do Jogador, Sons, etc.
 	void run();
-	void cleanup() ;
+	void cleanup();
 
 private:
 	sf::RenderWindow _window;

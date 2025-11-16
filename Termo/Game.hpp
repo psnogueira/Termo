@@ -36,5 +36,5 @@ private:
 	std::unique_ptr<GameData> _gameData;
 	std::unique_ptr<PlayerData> _playerData;
 
-	bool _shouldClose;
+	bool _gameShouldClose;
 };
